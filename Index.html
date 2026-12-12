@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BERES SKM — Survei Kepuasan &amp; Fasilitas</title>
+  <style>
+  /* ===== BERES SKM — tema Apple, dasar ungu ===== */
+  :root {
+    --accent: #8A3FD1;
+    --accent-2: #AF52DE;
+    --accent-deep: #5B2A9B;
+    --accent-soft: rgba(138, 63, 209, 0.11);
+    --on-accent: #FFFFFF;
+    --bg: #F4EFFA;
+    --surface: rgba(255, 255, 255, 0.76);
+    --surface-solid: #FFFFFF;
+    --text: #1D1D1F;
+    --muted: #6E6E73;
+    --hair: rgba(60, 60, 67, 0.16);
+    --fill: rgba(118, 118, 128, 0.12);
+    --ok: #248A3D;
+    --danger: #D70015;
+    --shadow: 0 1px 2px rgba(40, 10, 70, 0.06), 0 14px 36px rgba(88, 40, 150, 0.12);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #BF5AF2;
+      --accent-2: #D58CFF;
+      --accent-deep: #E6CCFF;
+      --accent-soft: rgba(191, 90, 242, 0.20);
+      --bg: #0F0A16;
+      --surface: rgba(44, 38, 58, 0.72);
+      --surface-solid: #1D1827;
+      --text: #F5F5F7;
+      --muted: #A1A1A6;
+      --hair: rgba(235, 235, 245, 0.18);
+      --fill: rgba(118, 118, 128, 0.30);
+      --ok: #30D158;
+      --danger: #FF6961;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 8% -8%, rgba(175, 82, 222, 0.30), transparent 60%),
+      radial-gradient(760px 480px at 100% 0%, rgba(94, 92, 230, 0.22), transparent 58%),
+      var(--bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .wrap.wide { max-width: 980px; }
+
+  /* Bilah atas kaca */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 10px 12px 10px 14px;
+    margin-bottom: 16px;
+    background: var(--surface);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .app-icon {
+    width: 38px; height: 38px; flex: none; border-radius: 10px;
+    background: linear-gradient(145deg, var(--accent-2), var(--accent) 55%, #5E5CE6);
+    display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px rgba(138,63,209,.35);
+  }
+  .app-icon svg { width: 22px; height: 22px; }
+  .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
+  .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Kartu */
+  .card {
+    background: var(--surface);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid var(--hair);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  h1.large { font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.035em; }
+
+  /* Tombol */
+  .btn {
+    appearance: none; border: 0; cursor: pointer; text-decoration: none;
+    font: 600 14px/1 var(--font); letter-spacing: -0.01em;
+    padding: 11px 16px; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform .15s ease, background .2s ease, opacity .2s ease;
+  }
+  .btn:hover { background: rgba(118,118,128,.2); }
+  .btn:active { transform: scale(.97); }
+  .btn.primary {
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    color: var(--on-accent);
+    box-shadow: 0 6px 16px rgba(138, 63, 209, 0.35), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn.tint { background: var(--accent-soft); color: var(--accent); }
+  .btn.small { padding: 8px 13px; font-size: 13px; }
+  .btn.block { width: 100%; padding: 15px 18px; font-size: 16px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+
+  /* Form */
+  .label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .field, select.field, textarea.field {
+    width: 100%; font: 400 15px/1.35 var(--font); letter-spacing: -0.01em;
+    color: var(--text); background: var(--fill);
+    border: 1.5px solid transparent; border-radius: 14px;
+    padding: 12px 14px; outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  select.field { appearance: none; -webkit-appearance: none; padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238E8E93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; }
+  .field:focus { border-color: var(--accent); background: var(--surface-solid); box-shadow: 0 0 0 4px var(--accent-soft); }
+  textarea.field { min-height: 104px; resize: vertical; }
+  .btn:focus-visible, .seg button:focus-visible, .rate button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+
+  /* Kontrol segmen */
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; background: var(--fill); border-radius: 12px; }
+  .seg button {
+    appearance: none; border: 0; cursor: pointer; background: transparent; color: var(--text);
+    font: 600 13px/1 var(--font); padding: 9px 8px; border-radius: 9px; transition: background .2s, box-shadow .2s;
+  }
+  .seg button[aria-pressed="true"] { background: var(--surface-solid); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+
+  .msg { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; background: var(--accent-soft); color: var(--text); }
+  .msg.error { background: rgba(255, 59, 48, 0.12); color: var(--danger); }
+  .msg.ok { background: rgba(52, 199, 89, 0.15); color: var(--ok); }
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 520px) { .card { padding: 20px; border-radius: 22px; } h1.large { font-size: 25px; } }
+</style>
+
+  <style>
+    .place {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 14px 14px 16px; margin: 18px 0 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent) 60%, #5E5CE6);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(138, 63, 209, 0.32), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .place-k { font-size: 12px; opacity: .8; }
+    .place-v { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .place .btn { background: rgba(255,255,255,.2); color: #fff; }
+    .place .btn:hover { background: rgba(255,255,255,.3); }
+    .place.empty { background: var(--accent-soft); color: var(--text); box-shadow: none; border: 1.5px dashed var(--accent); }
+    .place.empty .btn { background: var(--accent); color: #fff; }
+
+    .q { margin-bottom: 24px; }
+    .q-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .q-desc { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+    .rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .rate button {
+      appearance: none; border: 0; cursor: pointer;
+      height: 56px; border-radius: 16px;
+      background: var(--fill); color: var(--text);
+      font: 700 20px/1 var(--font);
+      transition: transform .15s ease, background .2s, color .2s, box-shadow .2s;
+    }
+    .rate button:active { transform: scale(.94); }
+    .rate button[aria-pressed="true"] {
+      background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: #fff;
+      box-shadow: 0 6px 14px rgba(138,63,209,.38);
+    }
+    .rate-cap { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+    .rate-now { font-weight: 700; color: var(--accent); }
+    .count { text-align: right; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+    /* Layar sukses */
+    .done { text-align: center; padding: 14px 4px 6px; }
+    .done .tick {
+      width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--accent-2), var(--accent));
+      display: grid; place-items: center; box-shadow: 0 12px 28px rgba(138,63,209,.4);
+      animation: pop .45s cubic-bezier(.2, 1.4, .4, 1);
+    }
+    .done .tick svg { width: 38px; height: 38px; }
+    .done h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .done p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .done .stack { display: grid; gap: 10px; }
+    @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* Lembar pilih lokasi */
+    .sheet-bg {
+      position: fixed; inset: 0; z-index: 50; display: none; align-items: flex-end; justify-content: center;
+      background: rgba(20, 8, 40, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .sheet-bg.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 560px; background: var(--surface-solid);
+      border-radius: 28px 28px 0 0; padding: 10px 22px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0,0,0,.25);
+      animation: up .3s cubic-bezier(.2, .9, .3, 1);
+    }
+    @media (min-width: 600px) { .sheet-bg { align-items: center; } .sheet { border-radius: 28px; padding-bottom: 24px; } }
+    .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--hair); margin: 0 auto 14px; }
+    .sheet h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .grid3 .label { font-size: 12px; margin-bottom: 6px; }
+    .sheet .seg { margin-bottom: 16px; }
+    @keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <div class="app-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+        </div>
+        <div style="min-width:0">
+          <div class="brand-name">BERES SKM</div>
+          <div class="brand-sub" id="lblInstansi"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="viewForm">
+      <h1 class="large">Bagaimana pengalaman Anda?</h1>
+      <p class="card-sub" id="lblSubjudul" style="margin:6px 0 0"></p>
+
+      <div class="place" id="placeBox">
+        <div>
+          <div class="place-k">Lokasi yang dinilai</div>
+          <div class="place-v" id="displayUnit"></div>
+        </div>
+        <button type="button" class="btn small" id="btnUnit" onclick="bukaLembarUnit()">Ubah</button>
+      </div>
+
+      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <form id="formSurvei" onsubmit="submitSurvei(event)" novalidate>
+        <div class="q">
+          <div class="q-title">Kepuasan layanan dan kenyamanan</div>
+          <div class="q-desc">Seberapa puas Anda dengan layanan dan kenyamanan di lokasi ini?</div>
+          <div class="rate" role="group" aria-label="Nilai kepuasan 1 sampai 5" id="rateK"></div>
+          <div class="rate-cap"><span>Sangat kurang</span><span class="rate-now" id="capK" aria-live="polite"></span><span>Sangat baik</span></div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">Kondisi fasilitas</div>
+          <div class="q-desc">Bagaimana kebersihan, perlengkapan, AC, air, dan fasilitas lainnya?</div>
+          <div class="rate" role="group" aria-label="Nilai fasilitas 1 sampai 5" id="rateF"></div>
+          <div class="rate-cap"><span>Sangat kurang</span><span class="rate-now" id="capF" aria-live="polite"></span><span>Sangat baik</span></div>
+        </div>
+
+        <div class="q">
+          <label class="q-title" for="catatan">Catatan tambahan <span class="hint">(opsional)</span></label>
+          <div class="q-desc">Ceritakan hal yang perlu diperbaiki atau yang sudah baik.</div>
+          <textarea id="catatan" class="field" maxlength="500" placeholder="Contoh: AC kurang dingin, air panas mati, handuk kurang."></textarea>
+          <div class="count"><span id="cnt">0</span>/500</div>
+        </div>
+
+        <button type="submit" class="btn primary block" id="btnKirim" disabled>Kirim penilaian</button>
+        <div id="msgBox" class="msg hidden" role="status"></div>
+      </form>
+    </div>
+
+    <div class="card hidden" id="viewDone">
+      <div class="done">
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+        </div>
+        <h2>Terima kasih</h2>
+        <p id="doneText"></p>
+        <div class="stack">
+          <button type="button" class="btn tint block" onclick="nilaiLagi()">Nilai lokasi lain</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)tutupLembarUnit()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="grab"></div>
+      <h3 id="sheetTitle">Pilih lokasi</h3>
+
+      <div class="seg" role="group" aria-label="Jenis lokasi">
+        <button type="button" id="segKamar" aria-pressed="true" onclick="setKategori('kamar')">Kamar asrama</button>
+        <button type="button" id="segUmum" aria-pressed="false" onclick="setKategori('umum')">Area umum</button>
+      </div>
+
+      <div id="boxKamar" class="grid3">
+        <div><label class="label" for="selAsrama">Asrama</label><select id="selAsrama" class="field"></select></div>
+        <div><label class="label" for="selLantai">Lantai</label><select id="selLantai" class="field"></select></div>
+        <div><label class="label" for="selNomor">Kamar</label><select id="selNomor" class="field"></select></div>
+      </div>
+      <div id="boxUmum" class="hidden" style="margin-bottom:14px">
+        <label class="label" for="selUmum">Area</label>
+        <select id="selUmum" class="field"></select>
+      </div>
+
+      <div style="display:grid; gap:10px">
+        <button type="button" class="btn primary block" onclick="terapkanUnit()">Gunakan lokasi ini</button>
+        <button type="button" class="btn block" id="btnBatalUnit" onclick="tutupLembarUnit()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API = 'https://script.google.com/macros/s/AKfycby-FhmjIj9Jbbgs7ReSfZD-d1WA5G_qr1tKt9Qodyl-OyVPw3vxT9TeYUnolIikdQsM7w/exec';   // <- satu-satunya yang perlu Anda isi
+    var UMUM_LIST = ['Front Office', 'Ruang Subbag Umum', 'Aula', 'Kelas', 'Halimun', 'Sharing Cafe', 'Kantin'];
+    function normUnit(raw) {
+      var s = String(raw || '').replace(/\s+/g, ' ').trim(); if (!s) return '';
+      var m = s.match(/^(?:kamar\s*)?([1-4][1-3](?:0[1-9]|1[0-3]))$/i); if (m) return 'Kamar ' + m[1];
+      for (var i = 0; i < UMUM_LIST.length; i++) if (UMUM_LIST[i].toLowerCase() === s.toLowerCase()) return UMUM_LIST[i];
+      return '';
+    }
+    var BOOT = { namaInstansi: 'PUSAT PENGEMBANGAN SDM BKN', subjudul: 'Survei Kepuasan & Fasilitas Layanan', kamar: [], lokasiUmum: UMUM_LIST,
+      initialUnit: normUnit(new URLSearchParams(location.search).get('unit')) };
+    var KAMAR = BOOT.kamar || [];
+    var UMUM = BOOT.lokasiUmum || [];
+    var LABELS = ['', 'Sangat kurang', 'Kurang', 'Cukup', 'Baik', 'Sangat baik'];
+
+    var state = { k: 0, f: 0, unit: BOOT.initialUnit || '', kategori: 'kamar' };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function buatSkala(wrapId, key) {
+      var wrap = $(wrapId);
+      for (var i = 1; i <= 5; i++) {
+        (function (n) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = n;
+          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-label', n + ' — ' + LABELS[n]);
+          b.onclick = function () { pilihSkor(key, n); };
+          wrap.appendChild(b);
+        })(i);
+      }
+    }
+
+    function pilihSkor(key, n) {
+      state[key] = n;
+      var wrap = $(key === 'k' ? 'rateK' : 'rateF');
+      Array.prototype.forEach.call(wrap.children, function (b, idx) {
+        b.setAttribute('aria-pressed', String(idx + 1 === n));
+      });
+      $(key === 'k' ? 'capK' : 'capF').textContent = LABELS[n];
+      refresh();
+    }
+
+    function refresh() {
+      var box = $('placeBox');
+      if (state.unit) {
+        $('displayUnit').textContent = state.unit;
+        box.classList.remove('empty');
+        $('btnUnit').textContent = 'Ubah';
+      } else {
+        $('displayUnit').textContent = 'Belum dipilih';
+        box.classList.add('empty');
+        $('btnUnit').textContent = 'Pilih lokasi';
+      }
+      $('btnKirim').disabled = !(state.unit && state.k && state.f);
+    }
+
+    /* ---------- Lembar pilih lokasi ---------- */
+    function isi(sel, items) {
+      sel.innerHTML = '';
+      items.forEach(function (it) {
+        var o = document.createElement('option');
+        o.value = it.value; o.textContent = it.text;
+        sel.appendChild(o);
+      });
+    }
+
+    function setKategori(k) {
+      state.kategori = k;
+      $('segKamar').setAttribute('aria-pressed', String(k === 'kamar'));
+      $('segUmum').setAttribute('aria-pressed', String(k === 'umum'));
+      $('boxKamar').classList.toggle('hidden', k !== 'kamar');
+      $('boxUmum').classList.toggle('hidden', k !== 'umum');
+    }
+
+    function siapkanLembar() {
+      isi($('selAsrama'), [1, 2, 3, 4].map(function (n) { return { value: n, text: 'Asrama ' + n }; }));
+      isi($('selLantai'), [1, 2, 3].map(function (n) { return { value: n, text: 'Lantai ' + n }; }));
+      var nomor = [];
+      for (var i = 1; i <= 13; i++) nomor.push({ value: ('0' + i).slice(-2), text: ('0' + i).slice(-2) });
+      isi($('selNomor'), nomor);
+      isi($('selUmum'), UMUM.map(function (u) { return { value: u, text: u }; }));
+    }
+
+    function bukaLembarUnit() {
+      var m = String(state.unit).match(/^Kamar ([1-4])([1-3])(\d\d)$/);
+      if (m) {
+        setKategori('kamar');
+        $('selAsrama').value = m[1]; $('selLantai').value = m[2]; $('selNomor').value = m[3];
+      } else if (state.unit) {
+        setKategori('umum');
+        $('selUmum').value = state.unit;
+      } else {
+        setKategori('kamar');
+      }
+      $('btnBatalUnit').classList.toggle('hidden', !state.unit);
+      $('sheetBg').classList.add('open');
+    }
+
+    function tutupLembarUnit() {
+      if (!state.unit) return;           // lokasi wajib dipilih dulu
+      $('sheetBg').classList.remove('open');
+    }
+
+    function terapkanUnit() {
+      if (state.kategori === 'kamar') {
+        state.unit = 'Kamar ' + $('selAsrama').value + $('selLantai').value + $('selNomor').value;
+      } else {
+        state.unit = $('selUmum').value;
+      }
+      $('sheetBg').classList.remove('open');
+      refresh();
+    }
+
+    /* ---------- Kirim ---------- */
+    function pesan(teks, jenis) {
+      var box = $('msgBox');
+      box.className = 'msg ' + (jenis || '');
+      box.textContent = teks;
+    }
+
+    function submitSurvei(e) {
+      e.preventDefault();
+      if (!(state.unit && state.k && state.f)) return;
+      var btn = $('btnKirim');
+      btn.disabled = true; btn.textContent = 'Mengirim…';
+      $('msgBox').classList.add('hidden');
+
+      var payload = { website: $('website').value, unit: state.unit, nilaiKepuasan: state.k, nilaiFasilitas: state.f, catatan: $('catatan').value };
+
+      function selesai(res) {
+        btn.textContent = 'Kirim penilaian';
+        if (res && res.ok) {
+          $('doneText').textContent = res.message;
+          $('viewForm').classList.add('hidden');
+          $('viewDone').classList.remove('hidden');
+          window.scrollTo(0, 0);
+        } else {
+          btn.disabled = false;
+          pesan((res && res.message) || 'Penilaian belum tersimpan. Coba lagi.', 'error');
+        }
+      }
+
+      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 20000);
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (res) { clearTimeout(to); selesai(res); })
+        .catch(function () {
+          clearTimeout(to); btn.disabled = false; btn.textContent = 'Kirim penilaian';
+          pesan('Penilaian belum tersimpan: koneksi bermasalah. Coba lagi.', 'error');
+        });
+    }
+
+    function nilaiLagi() {
+      state.k = 0; state.f = 0;
+      ['rateK', 'rateF'].forEach(function (id) {
+        Array.prototype.forEach.call($(id).children, function (b) { b.setAttribute('aria-pressed', 'false'); });
+      });
+      $('capK').textContent = ''; $('capF').textContent = '';
+      $('catatan').value = ''; $('cnt').textContent = '0';
+      $('viewDone').classList.add('hidden');
+      $('viewForm').classList.remove('hidden');
+      $('msgBox').classList.add('hidden');
+      refresh();
+      bukaLembarUnit();
+    }
+
+    (function init() {
+      $('lblInstansi').textContent = BOOT.namaInstansi || '';
+      $('lblSubjudul').textContent = BOOT.subjudul || '';
+      buatSkala('rateK', 'k');
+      buatSkala('rateF', 'f');
+      siapkanLembar();
+      $('catatan').addEventListener('input', function () { $('cnt').textContent = this.value.length; });
+      refresh();
+      fetch(API + '?mode=api').then(function (r) { return r.json(); }).then(function (c) {
+        if (c && c.ok) { $('lblInstansi').textContent = c.namaInstansi || ''; $('lblSubjudul').textContent = c.subjudul || ''; }
+      }).catch(function () {});
+      if (!state.unit) bukaLembarUnit();   // tanpa QR: minta pilih lokasi, tidak ada nilai bawaan
+    })();
+  </script>
+</body>
+</html>
